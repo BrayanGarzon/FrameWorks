@@ -107,3 +107,28 @@
 - contacto 
   
   -responsive 
+
+
+let x = 0;
+x = 1;
+
+
+setX(nombre, 12,sadasfa);
+
+- onClick() -> clic del usuario
+- onChange() - cuando escribe en un input
+- onSubmit() -> cuando se envia un formulario
+- onKeyDown() -> pulsa una tecla 
+- onMuseEnter() -> para el mause 
+
+
+- HTML -> str -> string 
+<button onclick="hacerAlgo()">
+- React -> function
+<button onClick={hacerAlgo}>
+
+
+- useState -> HOOK -> estados 
+
+-  const [valor, setValor] =useState(valorInicial);
+-  const [contador, setContador] =useState(0);

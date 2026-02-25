@@ -1,37 +1,48 @@
 import { useState } from 'react'
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import ProductCard from './components/ProductCard';
+import Hero from './components/sections/Hero';
+import Productos from './components/screens/Products';
+import Navbar from './components/layout/Navbar';
+import Contacto from './components/screens/Contacto';
+import { BrowserRouter, Route, Router, Routes, useLocation } from 'react-router-dom';
+
+
+// functions 
+function NavigationWrapper({brand}){
+  const location = useLocation();
+
+  // Si la ruta es '/contacto' no renderiza
+  if (location.pathname === '/contacto'){
+    return null;
+  }
+  return <Navbar brand={brand}/>
+}
+
+
 
 
 function App() {
   return (
-    <>
-    <Navbar brand="DevMarket"/>
+    <BrowserRouter>
+      <Navbar brand="My React Web"/>
+      <Routes>
+        <Route path="/" element={
+          <> 
+            <Hero/>
+            <Productos/> 
+          </>
+          }>
+        </Route>
+        <Route path='/contacto' element={<Contacto/>}></Route>
+      
+      </Routes>
+    
+    </BrowserRouter>
 
-    <Hero
-      title="Aprendiendo FrameWorks"
-      subtitle="Construyendo un componente dinamico"
-    />
 
-    <ProductCard
-      imagen="url"
-      titulo="Curso de React"
-      descrip="Curso de React inicial para students"
-      vistas="4.500"
-    />
-    </>
 
   );
 }
 
 export default App;
-
-/*
-saludar(nombre){
-  return "Hola "+ nombre;
-}
-*/
-
 
 
